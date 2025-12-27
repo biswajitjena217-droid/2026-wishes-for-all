@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year 2026 Surprise</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #000; 
+            color: white; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            overflow-x: hidden;
+        }
+        /* Firework Animation */
+        .bg-animate {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #1a1a2e 0%, #000 100%);
+            z-index: -1;
+        }
+        .container { padding: 20px; max-width: 500px; margin: auto; }
+        .wish-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #ffd700;
+            border-radius: 20px;
+            padding: 30px 15px;
+            box-shadow: 0 0 30px #ffd70055;
+            margin-top: 20px;
+        }
+        #senderName { font-size: 1.4rem; color: #00d4ff; text-shadow: 0 0 10px #00d4ff; font-weight: bold; }
+        h1 { font-size: 3rem; color: #ffd700; margin: 15px 0; text-shadow: 2px 2px 15px gold; animation: pulse 2s infinite; }
+        
+        /* Countdown Timer */
+        #countdown { display: flex; justify-content: space-around; margin: 20px 0; }
+        .time-unit { background: #333; padding: 10px; border-radius: 10px; min-width: 60px; }
+        .time-unit span { display: block; font-size: 1.5rem; font-weight: bold; color: gold; }
+        .time-unit label { font-size: 0.7rem; text-transform: uppercase; }
+
+        input { 
+            width: 90%; padding: 15px; border-radius: 50px; border: none; 
+            margin: 20px 0; font-size: 1rem; text-align: center; font-weight: bold;
+        }
+        .btn {
+            width: 90%; padding: 15px; border-radius: 50px; border: none;
+            font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-bottom: 10px;
+            transition: 0.3s;
+        }
+        .btn-create { background: #f1c40f; color: #000; }
+        .btn-wa { background: #25D366; color: white; display: none; }
+        
+        /* Fixed Creator Footer */
+        .footer {
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid #444;
+            color: #ffd700;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.8);
+        }
+        .footer b { font-size: 1.1rem; display: block; margin-bottom: 5px; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animate"></div>
+
+    <div class="container">
+        <div class="wish-box">
+            <div id="senderName">Someone Special</div>
+            <p>is sending you a heart-felt wish...</p>
+            <h1>HAPPY <br> NEW YEAR <br> 2026</h1>
+
+            <div id="countdown">
+                <div class="time-unit"><span id="days">00</span><label>Days</label></div>
+                <div class="time-unit"><span id="hours">00</span><label>Hrs</label></div>
+                <div class="time-unit"><span id="mins">00</span><label>Mins</label></div>
+                <div class="time-unit"><span id="secs">00</span><label>Secs</label></div>
+            </div>
+
+            <p>Create your own name wish link:</p>
+            <input type="text" id="nameInp" placeholder="👉 Type Your Name Here">
+            
+            <button class="btn btn-create" onclick="makeLink()">Generate My Magic Link</button>
+            <button id="waBtn" class="btn btn-wa" onclick="shareWA()">📲 Share on WhatsApp</button>
+        </div>
+
+        <div class="footer">
+            Designed & Developed by: <br>
+            <b>Biswajit</b>
+            Kalapdar village, Kanas block,<br>
+            Puri district, Odisha, PIN 752017
+        </div>
+    </div>
+
+    <script>
+        // Set Countdown to Jan 1, 2026
+        const targetDate = new Date("Jan 1, 2026 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("mins").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("secs").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+        }, 1000);
+
+        // Personalization logic
+        const urlParams = new URLSearchParams(window.location.search);
+        const nameFromUrl = urlParams.get('n');
+        if(nameFromUrl) {
+            document.getElementById('senderName').innerText = "✨ " + decodeURIComponent(nameFromUrl);
+        }
+
+        let finalUrl = "";
+
+        function makeLink() {
+            const name = document.getElementById('nameInp').value;
+            if(!name) { alert("Please enter your name!"); return; }
+            const cleanUrl = window.location.href.split('?')[0];
+            finalUrl = cleanUrl + "?n=" + encodeURIComponent(name);
+            document.getElementById('waBtn').style.display = "block";
+            alert("Link Generated! Click the WhatsApp button to share.");
+        }
+
+        function shareWA() {
+            const name = document.getElementById('nameInp').value;
+            const text = "🔥 *" + name + "* has sent you a special NEW YEAR surprise! \nClick here to see: " + finalUrl;
+            window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text));
+        }
+    </script>
+</body>
+</html>
